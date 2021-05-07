@@ -11,5 +11,14 @@ fields @timestamp, @message, queryStringParameters.utm_source
 | filter queryStringParameters.utm_medium="widget"
 | stats count() by queryStringParameters.utm_source
 ```
+NB this should probably look like:
+```
+fields @timestamp, @message
+| sort @timestamp desc
+| filter @message like /(?i)("Authorization":"Token)./
+| parse @message /.*Token (?<@token>[^\"]+).*/
+| stats count() by @token
+```
+Since we moved away from zappa. And you need to remember to turn it on in AWS. Old one left because it might be relevant in the future.
 
 Note this is raw number of requests.
