@@ -11,7 +11,7 @@ fields @timestamp, @message, queryStringParameters.utm_source
 | filter queryStringParameters.utm_medium="widget"
 | stats count() by queryStringParameters.utm_source
 ```
-NB this should probably look like:
+NB this should probably look more like:
 ```
 fields @timestamp, @message
 | sort @timestamp desc
